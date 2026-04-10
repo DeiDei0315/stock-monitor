@@ -1,0 +1,28 @@
+name: 长城汽车每日行情监控
+
+on:
+  schedule:
+    # 每天 9:35 执行（UTC时间 1:35 = 北京时间 9:35）
+    - cron: '35 1 * * 1-5'
+  workflow_dispatch:  # 允许手动触发
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: 检出代码
+      uses: actions/checkout@v4
+    
+    - name: 设置 Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.11'
+    
+    - name: 安装依赖
+      run: |
+        python -m pip install --upgrade pip
+        pip install requests
+    
+    - name: 运行监控脚本
+      run: python monitor.py
